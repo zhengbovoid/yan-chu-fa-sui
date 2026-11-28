@@ -75,7 +75,7 @@
 
     levelNumEl.textContent = `${lvl.id} / ${LEVELS.length}`;
     levelTitleEl.textContent = lvl.title;
-    chapterTagEl.textContent = lvl.chapter;
+    chapterTagEl.textContent = `${lvl.tier} · ${lvl.chapter}`;
 
     prevBtn.disabled = currentIdx === 0;
     nextBtn.disabled = currentIdx === LEVELS.length - 1;
@@ -267,11 +267,37 @@
     loadLevel(currentIdx);
   });
 
-  // Level Select Modal
-  function openLevelModal() {
+  // Level Select Modal with 3-tier tabs (初级 / 中级 / 高级)
+  let selectedTier = null;
+
+  function openLevelModal(tierOverride) {
+    selectedTier = tierOverride || LEVELS[currentIdx].tier || '初级';
+    renderLevelModal();
+    levelModalEl.hidden = false;
+  }
+
+  function renderLevelModal() {
+    const tiers = ['初级', '中级', '高级'];
+    const tabsEl = document.getElementById('tierTabs');
+    tabsEl.innerHTML = '';
+
+    for (const tier of tiers) {
+      const tierLevels = LEVELS.filter(l => l.tier === tier);
+      const solvedCount = tierLevels.filter(l => progress.solved[l.id]).length;
+      const tab = document.createElement('button');
+      tab.className = 'tier-tab' + (tier === selectedTier ? ' active' : '');
+      tab.innerHTML = `${tier} <span class="tier-count">${solvedCount}/${tierLevels.length}</span>`;
+      tab.addEventListener('click', () => {
+        selectedTier = tier;
+        renderLevelModal();
+      });
+      tabsEl.appendChild(tab);
+    }
+
     levelGridEl.innerHTML = '';
     let lastChapter = '';
     LEVELS.forEach((lvl, idx) => {
+      if (lvl.tier !== selectedTier) return;
       if (lvl.chapter !== lastChapter) {
         lastChapter = lvl.chapter;
         const h = document.createElement('div');
@@ -285,7 +311,7 @@
       const best = progress.solved[lvl.id];
       if (best) btn.classList.add('solved');
       btn.innerHTML = `
-        <span class="lc-num">${lvl.id}</span>
+        <span class="lc-num">第 ${lvl.id} 关</span>
         <span class="lc-title">${lvl.title}</span>
         <span class="lc-meta">${best ? `✓ ${best}步` : '未破'}</span>
       `;
@@ -295,10 +321,9 @@
       });
       levelGridEl.appendChild(btn);
     });
-    levelModalEl.hidden = false;
   }
 
-  levelsBtn.addEventListener('click', openLevelModal);
+  levelsBtn.addEventListener('click', () => openLevelModal());
   document.getElementById('closeLevelModal').addEventListener('click', () => {
     levelModalEl.hidden = true;
   });
