@@ -1,0 +1,17 @@
+{
+  "name": "言出法随 · 规则解谜",
+  "short_name": "言出法随",
+  "description": "中文单字活字印章风规则解谜游戏：推动文字，改写世界法则。",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#EAE0CE",
+  "theme_color": "#EAE0CE",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

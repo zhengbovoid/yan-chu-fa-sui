@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#EAE0CE" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="言出法随" />
+  <title>言出法随 · 规则解谜</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-seal" aria-hidden="true">律</div>
+        <div class="brand-text">
+          <h1>言出法随</h1>
+          <div id="chapterTag" class="chapter-tag">第一章 · 初识字律</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="levelsBtn" class="btn">选关</button>
+        <button id="helpBtn" class="btn">字典</button>
+        <button id="muteBtn" class="btn">音效</button>
+      </div>
+    </header>
+
+    <section class="level-bar" aria-label="当前关卡">
+      <div class="level-nav">
+        <button id="prevLevelBtn" class="btn nav-arrow" aria-label="上一关">‹</button>
+        <div class="level-meta">
+          <span id="levelNum" class="level-num">1 / 16</span>
+          <span id="levelTitle" class="level-title">初窥门径</span>
+        </div>
+        <button id="nextLevelNavBtn" class="btn nav-arrow" aria-label="下一关">›</button>
+      </div>
+      <div class="moves-badge">步数 <strong id="movesCount">0</strong></div>
+    </section>
+
+    <div id="activeRules" class="rules-strip" aria-label="当前生效字律"></div>
+
+    <div id="hintBox" class="hint-box" hidden></div>
+    <div id="lostBanner" class="lost-banner" hidden>已无化身 · 点击「撤销」或按 Z 退回一步</div>
+
+    <main class="stage">
+      <canvas id="gameCanvas" aria-label="游戏棋盘"></canvas>
+    </main>
+
+    <footer class="controls-bar">
+      <div class="action-row">
+        <button id="undoBtn" class="btn">↶ 撤销</button>
+        <button id="restartBtn" class="btn">↻ 重来</button>
+        <button id="waitBtn" class="btn">⏳ 等待</button>
+        <button id="hintBtn" class="btn">💡 锦囊</button>
+      </div>
+
+      <div class="dpad" aria-label="方向键">
+        <button class="dpad-btn dpad-up" data-dir="up" aria-label="上">▲</button>
+        <button class="dpad-btn dpad-left" data-dir="left" aria-label="左">◀</button>
+        <button class="dpad-btn dpad-down" data-dir="down" aria-label="下">▼</button>
+        <button class="dpad-btn dpad-right" data-dir="right" aria-label="右">▶</button>
+      </div>
+
+      <div class="desktop-tip">方向键 / WASD 移动 · Z 撤销 · R 重来 · 空格等待</div>
+    </footer>
+  </div>
+
+  <!-- Victory Modal -->
+  <div id="winModal" class="modal-backdrop" hidden>
+    <div class="modal-card win-card" role="dialog" aria-modal="true">
+      <div class="win-stamp">破局</div>
+      <h2 id="winTitle" class="win-title">第 1 关 · 初窥门径</h2>
+      <p id="winMoves" class="win-moves">步数 6</p>
+      <div class="win-actions">
+        <button id="replayBtn" class="btn">再玩一次</button>
+        <button id="nextLevelBtn" class="btn primary">下一关 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Level Select Modal -->
+  <div id="levelModal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2>卷宗选关</h2>
+        <button id="closeLevelModal" class="btn">关闭</button>
+      </div>
+      <div class="modal-body">
+        <div id="levelGrid" class="level-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help / Glossary Modal -->
+  <div id="helpModal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2>字律说明</h2>
+        <button id="closeHelpModal" class="btn">关闭</button>
+      </div>
+      <div class="modal-body">
+        <p class="help-intro">
+          场上的<strong>文字块本身就是世界规则</strong>。横向（左→右）或纵向（上→下）排成「<strong>名 + 是 + 律</strong>」或「<strong>名 + 是 + 名</strong>」即刻生效；拆散文字块即可打破原有规则。所有文字块皆可推动。
+        </p>
+        <div id="glossaryList" class="glossary-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/engine.js"></script>
+  <script src="./js/levels.js"></script>
+  <script src="./js/audio.js"></script>
+  <script src="./js/renderer.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
