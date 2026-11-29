@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ycfs-v2';
+const CACHE_NAME = 'ycfs-v3';
 const ASSETS = [
   './',
   './index.html',
